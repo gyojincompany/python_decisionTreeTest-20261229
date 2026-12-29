@@ -7,6 +7,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier # 결정트리 모델 불러오기
 from sklearn.metrics import accuracy_score
 
+# k-fold cross validation(교차 검증)
+from sklearn.model_selection import cross_val_score
+
 # 결정 트리 그래프 라이브러리
 from sklearn.tree import plot_tree
 
@@ -39,6 +42,15 @@ print(predict)
 # 모델의 정확도 평가
 accuracy = accuracy_score(Y_test, predict)
 print("정확도: ", accuracy)
+
+# k-fold cross validation 평가
+cross_score = cross_val_score(
+    model,
+    X, Y, cv=5,
+    scoring='accuracy'
+)
+
+print("교차검증 정확도: ",cross_score.mean())
 
 plt.figure(figsize=(20,10))
 
