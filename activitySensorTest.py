@@ -10,6 +10,9 @@ from sklearn.model_selection import GridSearchCV # 최적의 하이퍼 매개변
 import seaborn as sns
 import matplotlib.pyplot as plt
 
+# 결정 트리 그래프 라이브러리
+from sklearn.tree import plot_tree
+
 feature_name_df = pd.read_csv(
     "data/features.txt",
     sep="\s+", # 공백이 1개이상 있으면 열 구분자로 인식
@@ -127,3 +130,21 @@ feature_top10 = feature_importance_values_s.sort_values(ascending=False)[:10] # 
 plt.figure(figsize=(20,10))
 sns.barplot(x=feature_top10, y=feature_top10.index)
 plt.show()
+
+plt.figure(figsize=(60,40))
+
+plot_tree(
+    best_dt_HAR,
+    feature_names=X_train.columns,
+    class_names=label_name,
+    filled=True,
+    rounded=True,
+    fontsize=15,
+    # max_depth=8,
+)
+
+# 이미지로 저장하기
+plt.savefig("decisionTree.png") # 주의:plt.show() 먼저 실행
+
+plt.show()
+
